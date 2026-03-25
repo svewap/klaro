@@ -109,45 +109,45 @@ export default class PurposeItem extends React.Component {
 
         return (
             <React.Fragment>
-                <input
-                    id={id}
-                    className={
-                        'cm-list-input' +
-                        (required ? ' required' : '') +
-                        (!allEnabled
-                            ? onlyRequiredEnabled
-                                ? ' only-required'
-                                : ' half-checked'
-                            : '')
-                    }
-                    aria-labelledby={`${titleid}`}
-                    aria-describedby={`${id}-description`}
-                    disabled={required}
-                    checked={
-                        allEnabled || (!allDisabled && !onlyRequiredEnabled)
-                    }
-                    type="checkbox"
-                    onChange={onChange}
-                />
-                <label
-                    htmlFor={id}
-                    className="cm-list-label"
-                    {...(required ? { tabIndex: '0' } : {})}
-                >
+                <div className="form-check form-switch">
+                    <input
+                        id={id}
+                        className={
+                            'form-check-input cm-list-input' +
+                            (required ? ' required' : '') +
+                            (!allEnabled
+                                ? onlyRequiredEnabled
+                                    ? ' only-required'
+                                    : ' half-checked'
+                                : '')
+                        }
+                        aria-labelledby={`${titleid}`}
+                        aria-describedby={`${id}-description`}
+                        disabled={required}
+                        checked={
+                            allEnabled || (!allDisabled && !onlyRequiredEnabled)
+                        }
+                        type="checkbox"
+                        role="switch"
+                        onChange={onChange}
+                    />
+                    <label
+                        htmlFor={id}
+                        className="form-check-label cm-list-label"
+                        {...(required ? {tabIndex: '0'} : {})}
+                    >
                     <span className="cm-list-title" id={`${titleid}`}>
                         {title ||
                             t(['!', 'purposes', name, 'title?']) ||
                             asTitle(name)}
                     </span>
-                    {requiredText}
-                    <span className="cm-switch">
-                        <div className="slider round active"></div>
-                    </span>
-                </label>
+                        {requiredText}
+                    </label>
+                </div>
                 <div id={`${id}-description`}>
                     {descriptionText && (
                         <p className="cm-list-description">
-                            <Text config={config} text={descriptionText} />
+                            <Text config={config} text={descriptionText}/>
                         </p>
                     )}
                     {purposesContent}
@@ -177,7 +177,7 @@ export default class PurposeItem extends React.Component {
                         </div>
                         <ul
                             className={
-                                'cm-content' +
+                                'cm-content list-unstyled' +
                                 (servicesVisible ? ' expanded' : '')
                             }
                         >
@@ -186,6 +186,6 @@ export default class PurposeItem extends React.Component {
                     </div>
                 )}
             </React.Fragment>
-        );
+    );
     }
-}
+    }

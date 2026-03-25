@@ -101,7 +101,7 @@ export default class Purposes extends React.Component {
         const status = checkServices(services);
 
         return (
-            <ul className="cm-purposes">
+            <ul className="list-unstyled cm-purposes">
                 {purposeItems}
                 {togglablePurposes.length > 1 && (
                     <li className="cm-purpose cm-toggle-all">

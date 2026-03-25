@@ -33,7 +33,7 @@ export default class ConsentModal extends React.Component {
                 <button
                     title={t(['close'])}
                     aria-label={t(['close'])}
-                    className="hide"
+                    className="btn-close"
                     type="button"
                     onClick={hide}
                     tabIndex="0"
@@ -41,7 +41,6 @@ export default class ConsentModal extends React.Component {
                         this.consentModalRef = div;
                     }}
                 >
-                    <Close t={t} />
                 </button>
             );
         }
@@ -52,7 +51,7 @@ export default class ConsentModal extends React.Component {
             declineButton = (
                 <button
                     disabled={confirming}
-                    className="cm-btn cm-btn-decline cm-btn-danger cn-decline"
+                    className="btn btn-lg btn-outline-primary cm-btn cm-btn-decline cm-btn-danger cn-decline"
                     type="button"
                     onClick={declineAndHide}
                 >
@@ -63,7 +62,7 @@ export default class ConsentModal extends React.Component {
         const acceptButton = (
             <button
                 disabled={confirming}
-                className="cm-btn cm-btn-success cm-btn-info cm-btn-accept"
+                className="btn btn-lg btn-outline-primary cm-btn cm-btn-success cm-btn-info cm-btn-accept"
                 type="button"
                 onClick={saveAndHide}
             >
@@ -74,7 +73,7 @@ export default class ConsentModal extends React.Component {
             acceptAllButton = (
                 <button
                     disabled={confirming}
-                    className="cm-btn cm-btn-success cm-btn-accept-all"
+                    className="btn btn-lg btn-primary cm-btn cm-btn-success cm-btn-accept-all"
                     type="button"
                     onClick={acceptAndHide}
                 >
@@ -106,6 +105,23 @@ export default class ConsentModal extends React.Component {
                 </a>
             );
 
+        let lnUrl;
+        if (config.legalNotice !== undefined) {
+            if (typeof config.legalNotice === 'string')
+                lnUrl = config.legalNotice;
+            else if (typeof config.legalNotice === 'object') {
+                lnUrl = config.legalNotice[lang] || config.legalNotice.default;
+            }
+        }
+
+        let lnLink;
+        if (lnLink !== undefined)
+            lnLink = (
+                <a key="lnLink" href={lnUrl} target="_blank" rel="noopener">
+                    {t(['legalNotice', 'name'])}
+                </a>
+            );
+
         let servicesOrPurposes;
 
         if (groupByPurpose)
@@ -118,15 +134,18 @@ export default class ConsentModal extends React.Component {
             );
 
         const innerModal = (
-            <div className="cm-modal cm-klaro">
-                <div className="cm-header">
-                    {closeLink}
-                    <h1 className="title">
+            <div className="modal cm-modal cm-klaro">
+                <div className="modal-header cm-header">
+                    <span className="cn-title">
                         <Text
                             config={config}
                             text={t(['consentModal', 'title'])}
                         />
-                    </h1>
+                    </span>
+                    {closeLink}
+
+                </div>
+                <div className="modal-body cm-body">
                     <p>
                         <Text
                             config={config}
@@ -137,32 +156,43 @@ export default class ConsentModal extends React.Component {
                                             privacyPolicy: ppLink,
                                         })
                                     )) ||
-                                    []
+                                []
                             )}
                         />
                     </p>
+                    {servicesOrPurposes}
                 </div>
-                <div className="cm-body">{servicesOrPurposes}</div>
                 <div className="cm-footer">
-                    <div className="cm-footer-buttons">
+                    <div className="cm-footer-buttons mb-3">
                         {declineButton}
                         {acceptButton}
                         {acceptAllButton}
                     </div>
-                    {!config.disablePoweredBy && (
-                        <p className="cm-powered-by">
-                            <a
-                                target="_blank"
-                                href={
-                                    config.poweredBy ||
-                                    'https://kiprotect.com/klaro'
-                                }
-                                rel="noopener"
-                            >
-                                {t(['poweredBy'])}
-                            </a>
-                        </p>
-                    )}
+                    <ul className="cm-footer-links list-inline">
+                        <li className="list-inline-item">
+                            {lnLink}
+                        </li>
+                        <li className="list-inline-item">
+                            {ppLink}
+                        </li>
+
+                        {!config.disablePoweredBy && (
+                            <li className="list-inline-item cm-powered-by">
+                                <a
+                                    target="_blank"
+                                    className=""
+                                    href={
+                                        config.poweredBy ||
+                                        'https://kiprotect.com/klaro'
+                                    }
+                                    rel="noopener"
+                                >
+                                    {t(['poweredBy'])}
+                                </a>
+                            </li>
+                        )}
+                    </ul>
+
                 </div>
             </div>
         );

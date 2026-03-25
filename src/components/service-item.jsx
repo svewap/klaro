@@ -73,11 +73,11 @@ export default class ServiceItem extends React.Component {
             t(['!', name, 'description?']);
 
         return (
-            <div>
+            <div className="form-check form-switch">
                 <input
                     id={id}
                     className={
-                        'cm-list-input' +
+                        'form-check-input cm-list-input' +
                         (required ? ' required' : '') +
                         (onlyRequiredEnabled
                             ? ' half-checked only-required'
@@ -93,7 +93,7 @@ export default class ServiceItem extends React.Component {
                 />
                 <label
                     htmlFor={id}
-                    className="cm-list-label"
+                    className="form-check-label cm-list-label"
                     {...(required ? { tabIndex: '0' } : {})}
                 >
                     <span className="cm-list-title" id={`${titleid}`}>
@@ -104,9 +104,6 @@ export default class ServiceItem extends React.Component {
                     </span>
                     {requiredText}
                     {optOutText}
-                    <span className="cm-switch">
-                        <div className="slider round active"></div>
-                    </span>
                 </label>
                 <div id={`${id}-description`}>
                     {descriptionText && (

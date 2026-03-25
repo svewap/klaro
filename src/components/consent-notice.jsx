@@ -149,7 +149,7 @@ export default class ConsentNotice extends React.Component {
             ''
         ) : (
             <button
-                className="cm-btn cm-btn-danger cn-decline"
+                className="btn btn-lg btn-outline-primary cm-btn cm-btn-danger cn-decline"
                 type="button"
                 onClick={this.declineAndHide}
             >
@@ -159,7 +159,7 @@ export default class ConsentNotice extends React.Component {
 
         const acceptButton = config.acceptAll ? (
             <button
-                className="cm-btn cm-btn-success"
+                className="btn btn-lg btn-primary cm-btn cm-btn-success"
                 type="button"
                 onClick={this.acceptAndHide}
             >
@@ -167,7 +167,7 @@ export default class ConsentNotice extends React.Component {
             </button>
         ) : (
             <button
-                className="cm-btn cm-btn-success"
+                className="btn btn-lg btn-primary cm-btn cm-btn-success"
                 type="button"
                 onClick={this.saveAndHide}
             >
@@ -179,7 +179,7 @@ export default class ConsentNotice extends React.Component {
             noticeAsModal ? (
                 <button
                     key="learnMoreLink"
-                    className="cm-btn cm-btn-lern-more cm-btn-info"
+                    className="btn btn-primary cm-btn cm-btn-lern-more cm-btn-info"
                     type="button"
                     onClick={showModal}
                 >
@@ -188,7 +188,7 @@ export default class ConsentNotice extends React.Component {
             ) : (
                 <a
                     key="learnMoreLink"
-                    className="cm-link cn-learn-more"
+                    className="btn btn-link cm-link cn-learn-more"
                     href="#"
                     onClick={showModal}
                 >
@@ -243,9 +243,9 @@ export default class ConsentNotice extends React.Component {
             >
                 <div className="cn-body">
                     {t(['!', 'consentNotice', 'title']) && config.showNoticeTitle && (
-                        <h2 id="id-cookie-title">
+                        <p id="id-cookie-title" class="cn-title">
                             {t(['consentNotice', 'title'])}
-                        </h2>
+                        </p>
                     )}
                     <p id="id-cookie-notice">
                         <Text
@@ -267,6 +267,7 @@ export default class ConsentNotice extends React.Component {
                             {declineButton}
                             {acceptButton}
                         </div>
+
                     </div>
                 </div>
             </div>

@@ -10,16 +10,19 @@ consentModal:
   privacyPolicy:
     name: Datenschutzerklärung
     text: Um mehr zu erfahren, lesen Sie bitte unsere {privacyPolicy}.
+  legalNotice:
+    name: Impressum
+    text: Um mehr zu erfahren, lesen Sie bitte unser {legalNotice}.
   title: Dienste, die wir nutzen möchten
 consentNotice:
   changeDescription:
     Seit Ihrem letzten Besuch gab es Änderungen, bitte erneuern Sie
     Ihre Zustimmung.
-  title: Cookie-Einstellungen
+  title: Datenschutzeinstellungen
   description:
     Hallo! Könnten wir bitte einige zusätzliche Dienste für {purposes}
     aktivieren? Sie können Ihre Zustimmung später jederzeit ändern oder zurückziehen.
-  imprint:
+  legalNotice:
     name: Impressum
   learnMore: Lassen Sie mich wählen
   privacyPolicy:
@@ -30,7 +33,7 @@ contextualConsent:
   acceptOnce: Ja
   description: Möchten Sie von {title} bereitgestellte externe Inhalte laden?
   descriptionEmptyStore: Um diesem Dienst dauerhaft zustimmen zu können, müssen Sie {title} in den {link} zustimmen.
-  modalLinkText: Cookie-Einstellungen
+  modalLinkText: Datenschutzeinstellungen
 decline: Ich lehne ab
 ok: Das ist ok
 poweredBy: Realisiert mit Klaro!
